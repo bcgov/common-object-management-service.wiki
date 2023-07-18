@@ -39,4 +39,4 @@ Some important aspects of the hosted service to consider:
 ***
 <br />
 
-**Note:** Please also review the [Hosting Considerations](Hosting-Considerations) page, and reasons to [self-host](Self-Hosting-COMS)
+**Note:** Please also review the [Hosting Considerations](Hosting-Considerations) page, and reasons to [self-host](Self-Hosting-COMS).
