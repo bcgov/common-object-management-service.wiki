@@ -10,7 +10,24 @@ COMS will only accept JWT's issued by one OIDC realm (specified in the COMS conf
 
 When COMS receives the request, it will validate the JWT (by calling the OIDC realm's token endpoint). The JWT is a reliable way of verifying the the user's identity on which the COMS permission model is based.
 
-**Note:** The authentication when downloading an object also uses S3 pre-signed URLs. See [readObject](Auth-Read-Object) for more details.
+The authentication when downloading an object also uses S3 pre-signed URLs:
+
+### Authentication flow for readObject
+
+Reference: [API Specification](https://coms.api.gov.bc.ca/api/v1/docs#tag/Object/operation/readObject) for more details.
+
+A common use case for COMS is to download a specific object from object storage.
+Depending on the `download` mode specified in the request, the COMS `readObject` endpoint will return one of the following:
+
+1. The file directly from S3, by first doing a HTTP 302 redirect to a temporary pre-signed S3 object URL
+2. The file streamed/proxied through COMS
+3. The temporary pre-signed S3 object URL itself
+
+COMS uses the redirect flow by default because it avoids unnecessary network hops. For significantly large object transactions, redirection also has the added benefit of maximizing COMS microservice availability. Since the large transaction does not pass through COMS, it is able to remain capable of handling other client requests.
+
+![COMS Network Flow](images/coms_network_flow.png)
+
+**Figure 2 - The general network flow for a typical COMS object request**
 
 ## Basic Auth
 
