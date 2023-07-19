@@ -4,7 +4,7 @@ A microservice for managing access control to S3 Objects
 
 ## Wiki Contents
 
-**1. API User Guide:**
+**API User Guide:**
 
 - [Authentication](Authentication)
 - [Endpoint Notes](Endpoint-Notes)
@@ -13,7 +13,7 @@ A microservice for managing access control to S3 Objects
 - [Managing buckets](Buckets)
 - [Use-Case Examples](Use-Case-Examples)
 
-**2. Deployment Guide**<br />
+**Deployment Guide**<br />
 Install COMS in your own environment for extra features
 
 - [Self-Hosting COMS](Self-Hosting-COMS)
@@ -22,7 +22,7 @@ Install COMS in your own environment for extra features
   - [Code Design](Architecture#code-design)
 - [Configuration Options](Configuration)
 
-**3. The Hosted Service:**<br />
+**The Hosted Service:**<br />
 Find out if the BC Gov Hosted COMS service will work for you?
 
 - [Hosted Service Onboarding](Hosted-Service-Onboarding)
@@ -32,7 +32,7 @@ Find out if the BC Gov Hosted COMS service will work for you?
 
 <br />
 
-**4. [Product Roadmap](Product-Roadmap)**
+**[Product Roadmap](Product-Roadmap)**
 
 ***
 
