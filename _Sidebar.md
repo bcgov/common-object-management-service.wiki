@@ -10,7 +10,7 @@
 - [Managing buckets](Buckets)
 - [Use-Case Examples](Use-Case-Examples)
 
-**Deployment Guide**
+**Deployment Guide:**
 - [Self-Hosting COMS](Self-Hosting-COMS)
 - [Architecture](Architecture)
   - [Database](Architecture#database-structure)
