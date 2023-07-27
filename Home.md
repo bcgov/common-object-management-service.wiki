@@ -13,7 +13,7 @@ A microservice for managing access control to S3 Objects
 - [Managing buckets](Buckets)
 - [Use-Case Examples](Use-Case-Examples)
 
-**Deployment Guide**<br />
+**Deployment Guide:**<br />
 Install COMS in your own environment for extra features
 
 - [Self-Hosting COMS](Self-Hosting-COMS)
