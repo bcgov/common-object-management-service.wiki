@@ -68,16 +68,22 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Deprecate `coms-id` and `coms-name` S3 metadata enforcement
 * [x] Add tracking support for version-specific S3 ETags
 
-## v0.6.0 - Synchronization
+## v0.6.0 - File Transit
+
+* [x] Add new PUT endpoints for uploading files
+* [x] Extend filesize limit from 50GB to 5TB
+* [x] Add more consistent error responses for upload failure situations
+
+## v0.7.0 - Synchronization
 
 * [ ] Add global synchronization support for `coms-id` tags
-* [ ] Add proactive `coms-id` tag annotation support for objects
+* [x] Add proactive `coms-id` tag annotation support for objects
+* [x] Add retroactive backfill for existing S3 buckets and directories
+* [x] Retroactive bucket/database population
 * [ ] Add user-defined probe for S3 Bucket endpoint
-* [ ] Add retroactive backfill for existing S3 buckets and directories
-* [ ] Retroactive bucket/database population
 * [ ] Cron-job considerations for periodic synchronization
 * [ ] Potential merge-conflict logic for data collision scenarios
 
-## v0.7.0 - TBD
+## v0.8.0 - TBD
 
 * [ ] ???
