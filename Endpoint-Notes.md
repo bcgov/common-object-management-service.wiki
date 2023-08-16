@@ -10,6 +10,7 @@ This page outlines the general usage patterns and organization of the COMS API. 
   - [Tag](#tag)
   - [Versions](#versions)
 - [Permission](#permission)
+- [Sync](#sync)
 - [User](#user)
 
 ## Bucket
@@ -51,6 +52,14 @@ Version specific operations focus on listing and discovering versioning informat
 Permission operation endpoints directly focus on associating users to objects with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission/object` and `GET /permission/bucket`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
 
 More details found here: [Permissions](Permissions)
+
+## Sync (v0.7+)
+
+Sync endpoints allow synchronizing COMS' internal state with that of the actual S3 bucket/object. This can be useful for setting up a S3 bucket with preexisting files for use with COMS without having to re-upload everything through the COMS API, or for synchronizing changes made through an external S3 client (e.g. S3 Browser, Cyberduck etc) to an object already managed by COMS.
+
+API calls to the sync endpoints do not immediately add all detected changes to COMS' internal database; instead, they are added to a queue where they are eventually processed. The endpoint `GET /sync/status` returns the number of items that are currently sitting in this queue.
+
+At the time of writing, synchronization is not done automatically, so the sync endpoints must be used in order for COMS to know of any changes to the bucket/object.
 
 ## User
 
