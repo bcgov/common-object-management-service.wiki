@@ -53,7 +53,9 @@ Permission operation endpoints directly focus on associating users to objects wi
 
 More details found here: [Permissions](Permissions)
 
-## Sync (v0.7+)
+## Sync
+
+*Available in COMS v0.7+*
 
 Sync endpoints allow synchronizing COMS' internal state with that of the actual S3 bucket/object. This can be useful for setting up a S3 bucket with preexisting files for use with COMS without having to re-upload everything through the COMS API, or for synchronizing changes made through an external S3 client (e.g. S3 Browser, Cyberduck etc) to an object already managed by COMS.
 
