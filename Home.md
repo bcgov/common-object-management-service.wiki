@@ -21,6 +21,7 @@ Install COMS in your own environment for extra features
   - [Database](Architecture#database-structure)
   - [Code Design](Architecture#code-design)
 - [Configuration Options](Configuration)
+- [Testing](Testing)
 
 **The Hosted Service:**<br />
 Find out if the BC Gov Hosted COMS service will work for you?

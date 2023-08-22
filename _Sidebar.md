@@ -16,6 +16,7 @@
   - [Database](Architecture#database-structure)
   - [Code Design](Architecture#code-design)
 - [Configuration Options](Configuration)
+- [Testing](Testing)
 
 **The Hosted Service:**
 - [Hosting Considerations](Hosting-Considerations)
