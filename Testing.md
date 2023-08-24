@@ -1,21 +1,13 @@
-In the future, regression tests will be automated, but in the meantime, here's a methodical way of manually testing them.
+In the future, regression may possibly be automated, but in the meantime, here's a list of test cases to run through.
 
-## Synchronization endpoints
 
-Synchronization features are implemented via the following API endpoints, which need to be tested:
+## Synchronization
 
-Endpoint | Purpose
--|-
-`/bucket/:bucketId/sync` | Sync a particular bucket
-`/sync` | Sync with the default bucket
-`/sync/status` | Get sync queue size
-`/object/:objectId/sync` | Sync a particular object
+### Sync a particular bucket
 
-**Note:** `/sync/status` is tested as part of the other sync endpoints.
+Sync a particular bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
-### `/bucket/:bucketId/sync`
-
-*Sync a particular bucket*
+#### Upload some files to a particular bucket
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 	* Test both versioned and non-versioned buckets (in a separate test, of course)
@@ -24,28 +16,31 @@ Endpoint | Purpose
 4. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
 	* Continue to call the endpoint every few seconds until returns `0`
-5. Assert: 
-	* `{number of files in S3} === {number of files in COMS bucket}`
-	* `{names of files in S3} === {names of files in COMS bucket}`
+##### Pass criteria
+* `{number of files in S3}` `=== {number of files in COMS bucket}`
+* `{names of files in S3} === {names of files in COMS bucket}`
 
 
-### `/sync`
+### Sync the default bucket
 
-*Sync with the default bucket*
+Sync the default bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
-Similar to `/bucket/:bucketId/sync`, but without creating a separate bucket:
+#### Upload some files to the default bucket
+
 1. Upload some files directly via S3
 2. `GET /sync`
 3. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
 	* Continue to call the endpoint every few seconds until returns `0`
-4. Assert: 
-	* `{number of files in S3} === {number of files in default COMS bucket}`
-	* `{names of files in S3} === {names of files in default COMS bucket}`
+##### Pass criteria
+* `{number of files in S3} === {number of files in default COMS bucket}`
+* `{names of files in S3} === {names of files in default COMS bucket}`
 
-### `/object/:objectId/sync`
+### Sync a particular object
 
-*Sync a particular object*
+Sync a particular object so that COMS tracks all of the changes in the corresponding S3 object.
+
+#### Sync new version of existing object to COMS
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 2. Upload file via COMS API (i.e. `PUT /object`)
@@ -54,8 +49,8 @@ Similar to `/bucket/:bucketId/sync`, but without creating a separate bucket:
 5. Call `GET /sync/status` every few seconds
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
-6. Assert:
-	* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
-	* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+##### Pass criteria
+* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
+* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
 
 
