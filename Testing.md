@@ -9,9 +9,22 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 
 #### 📝 Preconditions
 
-* There is a COMS bucket that links to an existing S3 bucket
+* An existing S3 bucket is available
 
-#### 🟢 Test case: upload some files to a bucket
+#### 🟢 Test case: create COMS bucket for S3 bucket with existing objects
+
+1. Upload some files directly to an S3 bucket
+2. Create a COMS bucket (i.e. `PUT /bucket`)  for said S3 bucket and save the `bucketId`
+	* Test both versioned and non-versioned buckets (in a separate test, of course)
+3. `GET /bucket/:bucketId/sync`
+4. Call `GET /sync/status` every few seconds, until it returns `0`
+	* On the first call, assert that it returns `{number of files uploaded via S3}`
+	* Continue to call the endpoint every few seconds until returns `0`
+##### Pass criteria
+* `{number of files in S3}` `=== {number of files in COMS bucket}`
+* `{names of files in S3} === {names of files in COMS bucket}`
+
+#### 🟢 Test case: directly uploading files via S3
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 	* Test both versioned and non-versioned buckets (in a separate test, of course)
@@ -64,4 +77,23 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 * `{content of file uploaded via S3} === {content of file retrieved via COMS}`
 * `{latest version ID of file on S3} === {latest version ID of file on COMS}`
 
+#### 🟢 Test case: sync object with no new changes
 
+1. Upload file via COMS API (i.e. `PUT /object`)
+2. `GET /object/:objectId/sync`
+3. `GET /sync/status`
+
+##### Pass criteria
+* `GET /sync/status` returns `0`
+* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
+* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+
+
+#### 🟢 Test case: soft-deleting objects
+
+1. Upload file via COMS API (i.e. `PUT /object`)
+2. Delete object via COMS API, specifying the S3 version ID (i.e. `DELETE /object/{objectId}?s3VersionId={s3VersionId}`)
+3. `GET /object/:objectId/sync`
+
+##### Pass criteria
+* `GET /object/:objectId/` returns HTTP 404
