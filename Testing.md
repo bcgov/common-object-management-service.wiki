@@ -11,7 +11,7 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 
 * There is a COMS bucket that links to an existing S3 bucket
 
-#### 🟢 Test case: upload some files to a particular bucket
+#### 🟢 Test case: upload some files to a bucket
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 	* Test both versioned and non-versioned buckets (in a separate test, of course)
@@ -50,15 +50,14 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 
 #### 📝 Preconditions
 
-* COMS has been configured with a default S3 bucket
+* There is a COMS bucket that links to an existing S3 bucket
 
-#### 🟢 Test case: sync new version of existing object to COMS
+#### 🟢 Test case: sync new version of existing object
 
-1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
-2. Upload file via COMS API (i.e. `PUT /object`)
-3. Overwrite just-uploaded file with a newer version directly via S3
-4. `GET /object/:objectId/sync`
-5. Call `GET /sync/status` every few seconds
+1. Upload file via COMS API (i.e. `PUT /object`)
+2. Overwrite just-uploaded file with a newer version directly via S3
+3. `GET /object/:objectId/sync`
+4. Call `GET /sync/status` every few seconds
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
 ##### Pass criteria
