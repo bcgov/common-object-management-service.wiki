@@ -7,7 +7,11 @@ In the future, regression may possibly be automated, but in the meantime, here's
 
 Sync a particular bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
-#### Upload some files to a particular bucket
+#### 📝 Preconditions
+
+* There is a COMS bucket that links to an existing S3 bucket
+
+#### 🟢 Test case: upload some files to a particular bucket
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 	* Test both versioned and non-versioned buckets (in a separate test, of course)
@@ -25,7 +29,11 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 
 Sync the default bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
-#### Upload some files to the default bucket
+#### 📝 Preconditions
+
+* COMS has been configured with a default S3 bucket
+
+#### 🟢 Test case: upload some files to the default bucket
 
 1. Upload some files directly via S3
 2. `GET /sync`
@@ -40,7 +48,11 @@ Sync the default bucket so that COMS tracks all of the files in the correspondin
 
 Sync a particular object so that COMS tracks all of the changes in the corresponding S3 object.
 
-#### Sync new version of existing object to COMS
+#### 📝 Preconditions
+
+* COMS has been configured with a default S3 bucket
+
+#### 🟢 Test case: sync new version of existing object to COMS
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
 2. Upload file via COMS API (i.e. `PUT /object`)
