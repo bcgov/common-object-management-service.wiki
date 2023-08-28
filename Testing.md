@@ -3,6 +3,22 @@ In the future, regression may possibly be automated, but in the meantime, here's
 
 ## Synchronization
 
+- [Sync a particular bucket](#sync-a-particular-bucket)
+	- [🟢 Test case: create COMS bucket for S3 bucket with existing objects](#-test-case-create-coms-bucket-for-s3-bucket-with-existing-objects)
+	- [🟢 Test case: directly uploading files via S3](#-test-case-directly-uploading-files-via-s3)
+- [Sync the default bucket](#sync-the-default-bucket)
+	- [🟢 Test case: upload some files to the default bucket](#-test-case-upload-some-files-to-the-default-bucket)
+- [Sync a particular object (unversioned S3 buckets)](#sync-a-particular-object-unversioned-s3-buckets)
+	- [🟢 Test case: update existing object](#-test-case-update-existing-object)
+	- [🟢 Test case: sync object with no new changes](#-test-case-sync-object-with-no-new-changes)
+	- [🟢 Test case: deleting an object](#-test-case-deleting-an-object)
+- [Sync a particular object (versioned S3 buckets)](#sync-a-particular-object-versioned-s3-buckets)
+	- [🟢 Test case: update existing object](#-test-case-update-existing-object)
+	- [🟢 Test case: sync object with no new changes](#-test-case-sync-object-with-no-new-changes)
+	- [🟢 Test case: soft-deleting objects](#-test-case-soft-deleting-objects)
+	- [🟢 Test case: undoing a soft deletion directly via S3](#-test-case-undoing-a-soft-deletion-directly-via-s3)
+
+
 ### Sync a particular bucket
 
 Sync a particular bucket so that COMS tracks all of the files in the corresponding S3 bucket.
