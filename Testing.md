@@ -21,8 +21,8 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
 	* Continue to call the endpoint every few seconds until returns `0`
 ##### Pass criteria
-* `{number of files in S3}` `=== {number of files in COMS bucket}`
-* `{names of files in S3} === {names of files in COMS bucket}`
+* `{number of files in COMS bucket} === {number of files in S3}`
+* `{names of files in COMS bucket} === {names of files in S3}`
 
 #### 🟢 Test case: directly uploading files via S3
 
@@ -34,8 +34,8 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
 	* Continue to call the endpoint every few seconds until returns `0`
 ##### Pass criteria
-* `{number of files in S3}` `=== {number of files in COMS bucket}`
-* `{names of files in S3} === {names of files in COMS bucket}`
+* `{number of files in COMS bucket} === {number of files in S3}`
+* `{names of files in COMS bucket} === {names of files in S3}`
 
 
 ### Sync the default bucket
@@ -54,8 +54,8 @@ Sync the default bucket so that COMS tracks all of the files in the correspondin
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
 	* Continue to call the endpoint every few seconds until returns `0`
 ##### Pass criteria
-* `{number of files in S3} === {number of files in default COMS bucket}`
-* `{names of files in S3} === {names of files in default COMS bucket}`
+* `{number of files in default COMS bucket} === {number of files in S3}`
+* `{names of files in default COMS bucket} === {names of files in S3}`
 
 ### Sync a particular object (unversioned S3 buckets)
 
@@ -74,17 +74,18 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
 ##### Pass criteria
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
+* `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
 
 #### 🟢 Test case: sync object with no new changes
 
 1. Upload file via COMS API (i.e. `PUT /object`)
 2. `GET /object/:objectId/sync`
 3. `GET /sync/status`
+4. `GET /object/:objectId/`
 
 ##### Pass criteria
 * `GET /sync/status` returns `0`
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
+* `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
 
 
 #### 🟢 Test case: deleting an object
@@ -95,6 +96,7 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 4. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
+5. `GET /object/:objectId/`
 
 ##### Pass criteria
 * `GET /object/:objectId/` returns HTTP 404
@@ -118,19 +120,20 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 	* Continue to call the endpoint every few seconds until returns `0`
 5. `GET /object/:objectId/`
 ##### Pass criteria
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
-* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+* `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
+* `{latest version ID of file on COMS} === {latest version ID of file on S3}`
 
 #### 🟢 Test case: sync object with no new changes
 
 1. Upload file via COMS API (i.e. `PUT /object`)
 2. `GET /object/:objectId/sync`
 3. `GET /sync/status`
+4. `GET /object/:objectId/`
 
 ##### Pass criteria
 * `GET /sync/status` returns `0`
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
-* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+* `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
+* `{latest version ID of file on COMS} === {latest version ID of file on S3}`
 
 #### 🟢 Test case: soft-deleting objects
 
@@ -143,8 +146,8 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 5. `GET /object/:objectId/`
 
 ##### Pass criteria
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
-* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+* `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
+* `{latest version ID of file on COMS} === {latest version ID of file on S3}`
 
 
 #### 🟢 Test case: undoing a soft deletion directly via S3
@@ -159,5 +162,5 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 6. `GET /object/:objectId/`
 
 ##### Pass criteria
-* `{content of file uploaded via S3} === {content of file retrieved via COMS}`
-* `{latest version ID of file on S3} === {latest version ID of file on COMS}`
+* `{content of file retrieved via COMS} === {contents of file version restored in S3}`
+* `{latest version ID of file on COMS} === {latest version ID of file on S3}`
