@@ -18,6 +18,10 @@ In the future, regression may possibly be automated, but in the meantime, here's
 	- [🟢 Test case: soft-deleting objects](#-test-case-soft-deleting-objects)
 	- [🟢 Test case: undoing a soft deletion directly via S3](#-test-case-undoing-a-soft-deletion-directly-via-s3)
 
+*Note:* the tests should be run on all of the following types of S3 buckets:
+* Buckets with versioning enabled
+* Buckets with versioning disabled
+* NRM object storage service (Dell ECS, but S3-compliant)
 
 ### Sync a particular bucket
 
@@ -31,7 +35,6 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 
 1. Upload some files directly to an S3 bucket
 2. Create a COMS bucket (i.e. `PUT /bucket`)  for said S3 bucket and save the `bucketId`
-	* Test both versioned and non-versioned buckets (in a separate test, of course)
 3. `GET /bucket/:bucketId/sync`
 4. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `{number of files uploaded via S3}`
@@ -43,7 +46,6 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 #### 🟢 Test case: directly uploading files via S3
 
 1. Create a COMS bucket (i.e. `PUT /bucket`) and save the `bucketId`
-	* Test both versioned and non-versioned buckets (in a separate test, of course)
 2. Upload some files directly via S3
 3. `GET /bucket/:bucketId/sync`
 4. Call `GET /sync/status` every few seconds, until it returns `0`
