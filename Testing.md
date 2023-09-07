@@ -18,8 +18,8 @@ In the future, regression may possibly be automated, but in the meantime, here's
 - [Sync a particular object (versioned S3 buckets)](#sync-a-particular-object-versioned-s3-buckets)
 	- [🟢 Test case: update existing object](#-test-case-update-existing-object)
 	- [🟢 Test case: sync object with no new changes](#-test-case-sync-object-with-no-new-changes)
-	- [🟢 Test case: soft-deleting objects](#-test-case-soft-deleting-objects)
-	- [🟢 Test case: hard-deleting objects](#-test-case-hard-deleting-objects)
+	- [🟢 Test case: soft-deleting objects directly via S3](#-test-case-soft-deleting-objects-directly-via-s3)
+	- [🟢 Test case: hard-deleting objects directly via S3](#-test-case-hard-deleting-objects-directly-via-s3)
 	- [🟢 Test case: undoing a soft deletion directly via S3](#-test-case-undoing-a-soft-deletion-directly-via-s3)
 
 
@@ -207,23 +207,24 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 * `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
 * `{latest version ID of file on COMS} === {latest version ID of file on S3}`
 
-#### 🟢 Test case: soft-deleting objects
+#### 🟢 Test case: soft-deleting objects directly via S3
 
 1. Upload file via COMS API (i.e. `PUT /object`)
-2. Overwrite just-uploaded file with a newer version directly via S3
-3. Delete latest version of object directly via S3
-4. `GET /object/:objectId/sync`
-5. Call `GET /sync/status` every few seconds, until it returns `0`
+2. Soft-delete object directly via S3
+3. `GET /object/:objectId/sync`
+4. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
-6. `GET /object/:objectId/`
+5. `GET /object/:objectId/`
+6. `GET /object/:objectId/version`
 
 ##### Pass criteria
 * `{contents of file retrieved via COMS} === {contents of file uploaded via S3}`
-* `{latest version ID of file on COMS} === {latest version ID of file on S3}`
+* `{latest S3 version ID of file on COMS} === {latest version ID of file on S3}`
+	* The latest version of the COMS object is a delete marker; i.e. `isLatest === true && deleteMarker === true`
 
 
-#### 🟢 Test case: hard-deleting objects
+#### 🟢 Test case: hard-deleting objects directly via S3
 
 1. Upload file via COMS API (i.e. `PUT /object`)
 2. Delete latest version of object directly via S3
@@ -241,14 +242,16 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 #### 🟢 Test case: undoing a soft deletion directly via S3
 
 1. Upload file via COMS API (i.e. `PUT /object`)
-2. Delete object via COMS API, specifying the S3 version ID (i.e. `DELETE /object/{objectId}?s3VersionId={s3VersionId}`)
-3. Restore deleted version directly via S3 (i.e. by removing the delete marker on the version deleted in Step 2)
+2. Soft-delete object via COMS API
+3. Restore deleted object directly via S3 (i.e. by deleting the latest version, which should be a "delete marker" version)
 4. `GET /object/:objectId/sync`
 5. Call `GET /sync/status` every few seconds, until it returns `0`
 	* On the first call, assert that it returns `1`
 	* Continue to call the endpoint every few seconds until returns `0`
 6. `GET /object/:objectId/`
+7. `GET /object/:objectId/version`
 
 ##### Pass criteria
 * `{content of file retrieved via COMS} === {contents of file version restored in S3}`
 * `{latest version ID of file on COMS} === {latest version ID of file on S3}`
+	*  The latest version of the COMS object is not a delete marker; i.e. `isLatest === true && deleteMarker === false
