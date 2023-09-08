@@ -4,39 +4,41 @@ In the future, regression may possibly be automated, but in the meantime, here's
 ## Synchronization
 
 - [Buckets with versioning](#buckets-with-versioning)
-	- [Sync a particular bucket](#sync-a-particular-bucket)
-		- [🟢 Test case: create COMS bucket for S3 bucket with existing objects](#-test-case-create-coms-bucket-for-s3-bucket-with-existing-objects)
-		- [🟢 Test case: directly uploading files via S3](#-test-case-directly-uploading-files-via-s3)
-	- [Sync the default bucket](#sync-the-default-bucket)
-		- [🟢 Test case: upload some files to the default bucket](#-test-case-upload-some-files-to-the-default-bucket)
-	- [Syncing tags](#syncing-tags)
-		- [🟢 Test case: adding tags directly via S3](#-test-case-adding-tags-directly-via-s3)
-		- [🟢 Test case: deleting tags directly via S3](#-test-case-deleting-tags-directly-via-s3)
-		- [🟢 Test case: reuse `objectId` from existing `coms-id` tag](#-test-case-reuse-objectid-from-existing-coms-id-tag)
-		- [🟢 Test case: deleting the `coms-id` tag](#-test-case-deleting-the-coms-id-tag)
-		- [🟢 Test case: syncing objects with 10 tags](#-test-case-syncing-objects-with-10-tags)
-	- [Sync a particular object (versioned S3 buckets)](#sync-a-particular-object-versioned-s3-buckets)
-		- [🟢 Test case: update existing object](#-test-case-update-existing-object)
-		- [🟢 Test case: sync object with no new changes](#-test-case-sync-object-with-no-new-changes)
-		- [🟢 Test case: soft-deleting objects directly via S3](#-test-case-soft-deleting-objects-directly-via-s3)
-		- [🟢 Test case: hard-deleting objects directly via S3](#-test-case-hard-deleting-objects-directly-via-s3)
-		- [🟢 Test case: undoing a soft deletion directly via S3](#-test-case-undoing-a-soft-deletion-directly-via-s3)
+	- [Sync a particular bucket (versioned)](#sync-a-particular-bucket-versioned)
+		- 🟢 Test case: create COMS bucket for S3 bucket with existing objects
+		- 🟢 Test case: directly uploading files via S3
+	- [Sync the default bucket (versioned)](#sync-the-default-bucket-versioned)
+		- 🟢 Test case: upload some files to the default bucket
+	- [Syncing tags (versioned)](#syncing-tags-versioned)
+		- 🟢 Test case: adding tags directly via S3
+		- 🟢 Test case: deleting tags directly via S3
+		- 🟢 Test case: reuse `objectId` from existing `coms-id` tag
+		- 🟢 Test case: deleting the `coms-id` tag
+		- 🟢 Test case: syncing objects with 10 tags
+	- [Sync a particular object (versioned)](#sync-a-particular-object-versioned)
+		- 🟢 Test case: update existing object
+		- 🟢 Test case: sync object with no new changes
+		- 🟢 Test case: soft-deleting objects directly via S3
+		- 🟢 Test case: hard-deleting objects directly via S3
+		- 🟢 Test case: undoing a soft deletion directly via S3
 - [Buckets without versioning](#buckets-without-versioning)
-	- [Sync a particular bucket](#sync-a-particular-bucket)
-		- [🟢 Test case: create COMS bucket for S3 bucket with existing objects](#-test-case-create-coms-bucket-for-s3-bucket-with-existing-objects)
-		- [🟢 Test case: directly uploading files via S3](#-test-case-directly-uploading-files-via-s3)
-	- [Sync the default bucket](#sync-the-default-bucket)
-		- [🟢 Test case: upload some files to the default bucket](#-test-case-upload-some-files-to-the-default-bucket)
-	- [Syncing tags](#syncing-tags)
-		- [🟢 Test case: adding tags directly via S3](#-test-case-adding-tags-directly-via-s3)
-		- [🟢 Test case: deleting tags directly via S3](#-test-case-deleting-tags-directly-via-s3)
-		- [🟢 Test case: reuse `objectId` from existing `coms-id` tag](#-test-case-reuse-objectid-from-existing-coms-id-tag)
-		- [🟢 Test case: deleting the `coms-id` tag](#-test-case-deleting-the-coms-id-tag)
-		- [🟢 Test case: syncing objects with 10 tags](#-test-case-syncing-objects-with-10-tags)
-	- [Sync a particular object (unversioned S3 buckets)](#sync-a-particular-object-unversioned-s3-buckets)
-		- [🟢 Test case: update existing object](#-test-case-update-existing-object)
-		- [🟢 Test case: sync object with no new changes](#-test-case-sync-object-with-no-new-changes)
-		- [🟢 Test case: deleting an object](#-test-case-deleting-an-object)
+	- [Sync a particular bucket (unversioned)](#sync-a-particular-bucket-unversioned)
+		- 🟢 Test case: create COMS bucket for S3 bucket with existing objects
+		- 🟢 Test case: directly uploading files via S3
+	- [Sync the default bucket (unversioned)](#sync-the-default-bucket-unversioned)
+		- 🟢 Test case: upload some files to the default bucket
+	- [Syncing tags (unversioned)](#syncing-tags-unversioned)
+		- 🟢 Test case: adding tags directly via S3
+		- 🟢 Test case: deleting tags directly via S3
+		- 🟢 Test case: reuse `objectId` from existing `coms-id` tag
+		- 🟢 Test case: deleting the `coms-id` tag
+		- 🟢 Test case: syncing objects with 10 tags
+	- [Sync a particular object (unversioned)](#sync-a-particular-object-unversioned)
+		- 🟢 Test case: update existing object
+		- 🟢 Test case: sync object with no new changes
+		- 🟢 Test case: deleting an object
+
+
 
 Tests should be run on all of the following types of S3 buckets:
 * Buckets with versioning enabled
@@ -46,7 +48,7 @@ Tests should be run on all of the following types of S3 buckets:
 
 ### Buckets with versioning
 
-#### Sync a particular bucket
+#### Sync a particular bucket (versioned)
 
 Sync a particular bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
@@ -80,7 +82,7 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 * `{names of files in COMS bucket} === {names of files in S3}`
 
 
-#### Sync the default bucket
+#### Sync the default bucket (versioned)
 
 Sync the default bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
@@ -100,7 +102,7 @@ Sync the default bucket so that COMS tracks all of the files in the correspondin
 * `{names of files in default COMS bucket} === {names of files in S3}`
 
 
-#### Syncing tags
+#### Syncing tags (versioned)
 
 Sync a bucket and ensure that any changes to object tags made externally are correctly synced to COMS.
 
@@ -174,7 +176,7 @@ Sync a bucket and ensure that any changes to object tags made externally are cor
 * No `coms-id` tag is added
 
 
-#### Sync a particular object (versioned S3 buckets)
+#### Sync a particular object (versioned)
 
 Sync a particular object so that COMS tracks all of the changes in the corresponding S3 object.
 
@@ -261,7 +263,7 @@ Sync a particular object so that COMS tracks all of the changes in the correspon
 
 ### Buckets without versioning
 
-#### Sync a particular bucket
+#### Sync a particular bucket (unversioned)
 
 Sync a particular bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
@@ -295,7 +297,7 @@ Sync a particular bucket so that COMS tracks all of the files in the correspondi
 * `{names of files in COMS bucket} === {names of files in S3}`
 
 
-#### Sync the default bucket
+#### Sync the default bucket (unversioned)
 
 Sync the default bucket so that COMS tracks all of the files in the corresponding S3 bucket.
 
@@ -314,7 +316,7 @@ Sync the default bucket so that COMS tracks all of the files in the correspondin
 * `{number of files in default COMS bucket} === {number of files in S3}`
 * `{names of files in default COMS bucket} === {names of files in S3}`
 
-#### Syncing tags
+#### Syncing tags (unversioned)
 
 Sync a bucket and ensure that any changes to object tags made externally are correctly synced to COMS.
 
@@ -388,7 +390,7 @@ Sync a bucket and ensure that any changes to object tags made externally are cor
 * No `coms-id` tag is added
 
 
-#### Sync a particular object (unversioned S3 buckets)
+#### Sync a particular object (unversioned)
 
 Sync a particular object so that COMS tracks all of the changes in the corresponding S3 object.
 
