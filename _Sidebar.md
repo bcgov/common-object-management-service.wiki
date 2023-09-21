@@ -5,8 +5,8 @@
 **API User Guide:**
 - [Authentication](Authentication)
 - [Endpoint Notes](Endpoint-Notes)
-  - [Permissions](Permissions)
-  - [Metadata and Tags](Metadata-Tag)
+- [Permissions](Permissions)
+- [Metadata and Tags](Metadata-Tag)
 - [Managing buckets](Buckets)
 - [Use-Case Examples](Use-Case-Examples)
 
