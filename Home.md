@@ -11,6 +11,7 @@ A microservice for managing access control to S3 Objects
 - [Permissions](Permissions)
 - [Metadata and Tags](Metadata-Tag)
 - [Managing buckets](Buckets)
+- [Synchronization](Synchronization)
 - [Use-Case Examples](Use-Case-Examples)
 
 **Deployment Guide:**<br />
