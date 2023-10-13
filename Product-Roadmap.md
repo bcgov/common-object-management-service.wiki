@@ -76,13 +76,16 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## v0.7.0 - Synchronization
 
-* [ ] Add global synchronization support for `coms-id` tags
-* [x] Add proactive `coms-id` tag annotation support for objects
-* [x] Add retroactive backfill for existing S3 buckets and directories
-* [x] Retroactive bucket/database population
-* [ ] Add user-defined probe for S3 Bucket endpoint
-* [ ] Cron-job considerations for periodic synchronization
-* [ ] Potential merge-conflict logic for data collision scenarios
+* [x] Bucket and object synchronization support
+  * [x] Add retroactive backfill for existing S3 buckets and directories
+  * [x] Retroactive bucket and object database population
+  * [x] Implement merge-conflict logic for data collision scenarios
+  * [x] Add global synchronization support for `coms-id` tags
+  * [x] Add proactive `coms-id` tag annotation support for objects
+  * [x] Add status probe endpoint for synchronization
+* [x] Fix request timeouts from large file uploads
+* [x] Remove metadata key/value length constraints
+* [x] RFC 7807 error reporting compliance
 
 ## v0.8.0 - TBD
 
