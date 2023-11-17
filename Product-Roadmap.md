@@ -91,5 +91,3 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [ ] Pagination support
 * [ ] BCBox v0.6 support
 * [ ] Synchronization supports S3 setting of a public permission
-
-* [ ] ???
