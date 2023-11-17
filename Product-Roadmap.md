@@ -87,6 +87,9 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Remove metadata key/value length constraints
 * [x] RFC 7807 error reporting compliance
 
-## v0.8.0 - TBD
+## v0.8.0 - Pagination/performance
+* [ ] Pagination support
+* [ ] BCBox v0.6 support
+* [ ] Synchronization supports S3 setting of a public permission
 
 * [ ] ???
