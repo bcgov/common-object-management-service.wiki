@@ -88,6 +88,9 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] RFC 7807 error reporting compliance
 
 ## v0.8.0 - Pagination/performance
-* [ ] Pagination support
+* [x] Pagination support
 * [ ] BCBox v0.6 support
-* [ ] Synchronization supports S3 setting of a public permission
+* [x] Synchronization supports S3 setting of a public permission
+* [ ] Fix last modified date on versions
+* [ ] Evaluate the configuration in getAppAuthMode
+
