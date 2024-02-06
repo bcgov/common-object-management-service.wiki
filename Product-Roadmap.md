@@ -92,5 +92,6 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [ ] BCBox v0.6 support
 * [x] Synchronization supports S3 setting of a public permission
 * [ ] Fix last modified date on versions
+* [ ] Add last synchronized date
 * [ ] Evaluate the configuration in getAppAuthMode
 
