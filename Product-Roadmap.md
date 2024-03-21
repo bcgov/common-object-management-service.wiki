@@ -88,10 +88,15 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] RFC 7807 error reporting compliance
 
 ## v0.8.0 - Pagination/performance
-* [x] Pagination support
-* [ ] BCBox v0.6 support
-* [x] Synchronization supports S3 setting of a public permission
-* [ ] Fix last modified date on versions
-* [ ] Add last synchronized date
-* [ ] Evaluate the configuration in getAppAuthMode
 
+* [x] Add paginated object search support
+* [x] Add public permission tracking from objects added to S3 outside of COMS
+* [x] Track S3 last modified date on versions
+* [x] Add bucket last synchronized date and object last synced date
+* [x] Add relative permission inherited bucket sub-folder creation support
+* [x] Improve environment variable support for recognizing truthy string representations
+* [x] Add invite link deferred permission grant support
+
+## TBD - Feature ideas only - subject to further feedback
+
+* [ ] TBD
