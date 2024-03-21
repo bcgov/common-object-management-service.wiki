@@ -87,10 +87,10 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Remove metadata key/value length constraints
 * [x] RFC 7807 error reporting compliance
 
-## v0.8.0 - Pagination/performance
+## v0.8.0 - Invite Links, Pagination and S3 Public synchronization
 
 * [x] Add paginated object search support
-* [x] Add public permission tracking from objects added to S3 outside of COMS
+* [x] Add public permission tracking support from S3 Object ACL endpoints
 * [x] Track S3 last modified date on versions
 * [x] Add bucket last synchronized date and object last synced date
 * [x] Add relative permission inherited bucket sub-folder creation support
