@@ -96,6 +96,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Add children bucket creation support
 * [x] Improve environment variable support for recognizing truthy string representations
 * [x] Add invite link deferred permission grant support
+* [x] Security improvements and various bugfixes
 
 ## TBD - Feature ideas only - subject to further feedback
 
