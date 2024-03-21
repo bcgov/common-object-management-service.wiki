@@ -93,7 +93,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Add public permission tracking support from S3 Object ACL endpoints
 * [x] Track S3 last modified date on versions
 * [x] Add bucket last synchronized date and object last synced date
-* [x] Add relative permission inherited bucket sub-folder creation support
+* [x] Add children bucket creation support
 * [x] Improve environment variable support for recognizing truthy string representations
 * [x] Add invite link deferred permission grant support
 
