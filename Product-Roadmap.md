@@ -95,8 +95,12 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Add bucket last synchronized date and object last synced date
 * [x] Add children bucket creation support
 * [x] Improve environment variable support for recognizing truthy string representations
-* [x] Add invite link deferred permission grant support
+* [x] Add invite link deferred permission grant support (READ)
 * [x] Security improvements and various bugfixes
+
+## v0.9.0 - Continuous Improvement
+
+* [ ] Add additional permissions to invite link
 
 ## TBD - Feature ideas only - subject to further feedback
 
