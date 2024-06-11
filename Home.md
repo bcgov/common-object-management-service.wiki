@@ -4,7 +4,7 @@ A microservice for managing access control to S3 Objects
 
 
 > [!NOTE]
-> ## All the documentation in this wiki can now be found on [B.C. government DevHub](https://developer.gov.bc.ca/docs/default/component/common-object-management-service) 
+> ## The documentation in this wiki can now be found on [B.C. government DevHub](https://developer.gov.bc.ca/docs/default/component/common-object-management-service) 
 >
 >
 <br /><br />
