@@ -100,7 +100,10 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## v0.9.0 - Continuous Improvement
 
-* [ ] Add additional permissions to invite link
+* [x] A CopyVersion endpoint for restoring soft-deleted files
+* [x] Sync feature enhancements for working with your existing objects
+* [x] Add additional permissions to invite link
+* [x] Security improvements and various bugfixes
 
 ## TBD - Feature ideas only - subject to further feedback
 
