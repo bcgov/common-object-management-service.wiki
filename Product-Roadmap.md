@@ -107,4 +107,4 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## TBD - Feature ideas only - subject to further feedback
 
-* [ ] TBD
+* [ ] Service Account authentication
