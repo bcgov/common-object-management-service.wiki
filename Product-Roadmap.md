@@ -98,7 +98,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Add invite link deferred permission grant support (READ)
 * [x] Security improvements and various bugfixes
 
-## v0.9.0 - Continuous Improvement
+## v0.9.0 - CopyVersion, Sync and Folder mapping improvements
 
 * [x] A CopyVersion endpoint for restoring soft-deleted files
 * [x] Sync feature enhancements for working with your existing objects
